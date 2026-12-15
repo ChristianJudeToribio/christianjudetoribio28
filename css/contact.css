@@ -1,0 +1,15 @@
+/* contact.css - styles only for contact.html (form, info list, map) */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.info-list{list-style:none;margin-top:1rem}
+.info-list li{padding:.7rem 0;border-bottom:1px solid var(--border)}
+.info-list small{display:block;color:var(--muted)}
+.copy-btn{margin-left:.6rem;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.1rem .6rem;cursor:pointer}
+.map-layout{display:grid;grid-template-columns:280px 1fr;gap:1rem}
+#map{height:520px;border-radius:var(--radius);border:1px solid var(--border);z-index:1}
+.place-list{list-style:none;max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem}
+.place-btn{width:100%;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:.6rem .8rem;cursor:pointer;font:inherit}
+.place-btn:hover{border-color:var(--accent)}
+.place-btn.active{background:var(--accent);color:var(--on-accent);font-weight:600}
+.place-btn small{display:block;opacity:.8;font-weight:400}
+.map-note{font-size:.85rem;margin-top:.6rem}
+@media(max-width:780px){.contact-layout,.map-layout{grid-template-columns:1fr}.place-list{max-height:240px}#map{height:380px}}

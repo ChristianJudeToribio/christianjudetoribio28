@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- contact.html : contact form + interactive Leaflet map.
+     Scripts: main.js (shared), contact.js (form), map.js (map). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Christian Jude I. Toribio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <script src="js/theme.js"></script>
+  <!-- Leaflet's own stylesheet must load before the map code runs -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">CJ<span>.</span>Toribio</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Welcome</a></li>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Get in touch</span>
+        <h1>Contact &amp; <span>Map</span></h1>
+        <p class="lead">Send me a message, or explore places around Manolo Fortich on the interactive map below.</p>
+      </div>
+    </section>
+
+    <!-- ===== FORM + CONTACT INFO ===== -->
+    <section class="section container">
+      <div class="contact-layout">
+
+        <div class="card">
+          <h2>Send a message</h2>
+          <!-- novalidate turns off the browser's own pop-up errors so
+               OUR JavaScript messages (contact.js) are shown instead -->
+          <form id="contact-form" novalidate>
+            <div class="form-group" style="margin-top:1rem">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name">
+              <div class="error-msg" id="name-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email">
+              <div class="error-msg" id="email-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message"></textarea>
+              <div class="char-count" id="char-count">0 / 500</div>
+              <div class="error-msg" id="message-error"></div>
+            </div>
+            <button type="submit" class="btn">Send message</button>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Contact info</h2>
+          
+          <ul class="info-list">
+            <li>
+              <small>Email</small>
+              <strong id="email-text">christianjudetoribio28@gmail.com</strong>
+              <button type="button" class="copy-btn" id="copy-email">Copy</button>
+            </li>
+            <li>
+              <small>GitHub</small>
+              <a href="https://github.com/christianjudetoribio" target="_blank" rel="noopener noreferrer">github.com/christianjudetoribio</a>
+            </li>
+            <li>
+              <small>School</small>
+              <strong>Northern Bukidnon State College</strong>
+            </li>
+            <li>
+              <small>Location</small>
+              <strong>Manolo Fortich, Bukidnon, Philippines</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAP ===== -->
+    <section class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Around town</span>
+        <h2>Around Manolo Fortich</h2>
+        <p class="lead"><span id="place-count">11 locations</span>. Click a place in the list to fly to it, or click a pin on the map.</p>
+      </div>
+
+      <p style="margin-bottom:1rem"><button type="button" id="show-all" class="btn secondary">Show all markers</button></p>
+
+      <div class="map-layout">
+        <ul id="place-list" class="place-list" aria-label="Map locations"></ul>
+        <!-- Leaflet draws the map inside this div (its height is set in contact.css) -->
+        <div id="map" role="application" aria-label="Interactive map of Manolo Fortich"></div>
+      </div>
+      <p class="map-note">Marker positions are approximate.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; <span id="year">2026</span> Christian Jude I. Toribio &bull; Event Driven Final Project</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Welcome</a></li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="icon-btn back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>&#8593;</button>
+
+  <!-- Leaflet library first, then our scripts that use it -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

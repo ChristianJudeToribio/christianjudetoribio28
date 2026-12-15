@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- home.html : Home / About page.
+     Profile photo goes in assets/profile.jpg (falls back to the CJ initials if missing). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport makes the page scale properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Christian Jude I. Toribio</title>
+  <meta name="description" content="Christian Jude I. Toribio, BSIT student at NBSC. Final exam portfolio for Event Driven Programming.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- theme.js runs first (in the head) so the page never flashes the wrong theme -->
+  <script src="js/theme.js"></script>
+  <!-- All paths are relative, so they work locally, on GitHub and on Vercel -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVIGATION (same block on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">CJ<span>.</span>Toribio</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Welcome</a></li>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container about">
+        <!-- Profile picture: save your photo as assets/profile.jpg.
+             Until it exists, the CJ initials circle is shown instead. -->
+        <div class="avatar-wrap">
+          <img class="avatar-photo" src="assets/profile.jpg" alt="Photo of Christian Jude I. Toribio" width="160" height="160" onerror="this.parentNode.classList.add('no-photo');this.remove()">
+          <div class="avatar" aria-hidden="true">CJ</div>
+        </div>
+        <div>
+          <span class="eyebrow">About me</span>
+          <h1>Christian Jude <span>I. Toribio</span></h1>
+          <p class="lead">2nd Year BSIT Student at Northern Bukidnon State College | Aspiring Software &amp; Network Developer from Manolo Fortich, Bukidnon.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2>Profile</h2>
+      <div class="profile-layout">
+        <div class="profile-bio">
+          <p>I'm Christian Jude I. Toribio, a 2nd year BS Information Technology student at Northern Bukidnon State College, from Manolo Fortich, Bukidnon.</p>
+          <p>I'm aiming to become a software and network developer. I enjoy building small web projects with HTML, CSS and JavaScript, practicing Java, and getting hands-on with IP addressing and basic networks. When I'm not coding, I like gaming and playing table tennis.</p>
+        </div>
+        <dl class="profile-facts">
+          <div><dt>Name</dt><dd>Christian Jude I. Toribio</dd></div>
+          <div><dt>Course</dt><dd>BS Information Technology, 2nd Year</dd></div>
+          <div><dt>School</dt><dd>Northern Bukidnon State College</dd></div>
+          <div><dt>Location</dt><dd>Manolo Fortich, Bukidnon, Philippines</dd></div>
+          <div><dt>Goal</dt><dd>Software &amp; Network Developer</dd></div>
+          <div><dt>Interests</dt><dd>Coding, gaming, table tennis</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2>Education</h2>
+      <ul class="timeline">
+        <li><strong>Northern Bukidnon State College</strong><br>BS Information Technology, 2nd Year</li>
+        <li><strong>Event Driven Programming</strong><br>Final project: this multi-page portfolio website</li>
+      </ul>
+    </section>
+
+    <section class="section container">
+      <h2>Skills</h2>
+      <p>Click a skill to see details.</p>
+      <div class="skill-buttons">
+        <button class="skill-btn" type="button" data-skill="java">Java</button>
+        <button class="skill-btn" type="button" data-skill="html">HTML</button>
+        <button class="skill-btn" type="button" data-skill="css">CSS</button>
+        <button class="skill-btn" type="button" data-skill="javascript">JavaScript</button>
+        <button class="skill-btn" type="button" data-skill="networking">Networking</button>
+      </div>
+      <div class="skill-detail" id="skill-detail" aria-live="polite"></div>
+    </section>
+
+    <section class="section container">
+      <h2>Hobbies &amp; Highlights</h2>
+      <div class="tabs">
+        <button class="tab active" type="button" data-target="hobbies">Hobbies</button>
+        <button class="tab" type="button" data-target="highlights">Highlights</button>
+      </div>
+      <div class="grid tab-panel show" id="hobbies">
+        <div class="card"><h3>&#128187; Coding</h3><p>Building small web projects and learning new things.</p></div>
+        <div class="card"><h3>&#127918; Gaming</h3><p>Playing games to relax and unwind.</p></div>
+        <div class="card"><h3>&#127955; Table Tennis</h3><p>Playing for fun and to stay active.</p></div>
+      </div>
+      <div class="grid tab-panel" id="highlights">
+        <div class="card"><h3>&#128187; Event-Driven Activities</h3><p>Completed the activities in Event Driven Programming.</p></div>
+        <div class="card"><h3>&#127760; Networking Activities</h3><p>Hands-on practice with IP addressing and basic networks.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; <span id="year">2026</span> Christian Jude I. Toribio &bull; Event Driven Final Project</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Welcome</a></li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="icon-btn back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>&#8593;</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

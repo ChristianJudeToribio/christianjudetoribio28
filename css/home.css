@@ -1,0 +1,30 @@
+/* home.css - styles only for home.html */
+.about{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.avatar{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent)}
+.timeline{list-style:none;border-left:3px solid var(--accent);margin-top:1rem;padding-left:1.2rem}
+.timeline li{margin-bottom:1rem;position:relative}
+.timeline li::before{content:"";position:absolute;left:-1.78rem;top:.45rem;width:12px;height:12px;background:var(--accent);border-radius:50%}
+.timeline strong{color:var(--text)}
+.skill-buttons,.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.skill-btn,.tab{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.45rem 1.1rem;cursor:pointer;font-size:.95rem}
+.skill-btn:hover,.tab:hover{border-color:var(--accent)}
+.skill-btn.active,.tab.active{background:var(--accent);color:var(--on-accent);font-weight:600;border-color:var(--accent)}
+.skill-detail{background:var(--surface);border-left:4px solid var(--accent);border-radius:8px;padding:1rem 1.2rem;min-height:90px}
+.progress{background:var(--surface-2);border-radius:999px;height:10px;margin:.8rem 0 .3rem;overflow:hidden}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .6s ease}
+.tab-panel{display:none}.tab-panel.show{display:grid}
+
+/* profile picture: photo shown if assets/profile.jpg loads, otherwise the CJ initials */
+.avatar-wrap{flex:0 0 auto}
+.avatar-photo{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);display:block}
+.avatar-wrap .avatar{display:none}
+.avatar-wrap.no-photo .avatar{display:grid}
+/* profile section */
+.profile-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;margin-top:1rem;align-items:start}
+.profile-bio p{margin-bottom:1rem}
+.profile-facts{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem}
+.profile-facts>div{padding:.55rem 0;border-bottom:1px solid var(--border)}
+.profile-facts>div:last-child{border-bottom:0}
+.profile-facts dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7}
+.profile-facts dd{margin:0;font-weight:600;color:var(--text)}
+@media (max-width:720px){.profile-layout{grid-template-columns:1fr}}

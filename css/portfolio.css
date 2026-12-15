@@ -1,0 +1,55 @@
+/* =====================================================
+   portfolio.css  -  styles used only by portfolio.html
+   (filter bar, search box, project cards)
+   ===================================================== */
+
+.toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+.filter-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.93rem;
+}
+.filter-btn:hover { border-color: var(--accent); }
+.filter-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+
+/* Search input */
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+}
+
+.result-count { font-size: 0.9rem; margin: 0.9rem 0 1.2rem; }
+.no-results { text-align: center; padding: 2rem 0; }
+
+/* Project cards */
+.project { display: flex; flex-direction: column; cursor: pointer; }
+.project p { flex: 1; }                    /* pushes the link to the bottom */
+.project .project-link { margin-top: 0.9rem; font-weight: 600; }
+.project .project-link + .project-link { margin-top: 0.3rem; }   /* second link sits closer */
+
+/* portfolio.js toggles these two classes */
+.project.hidden { display: none; }
+.project.highlight { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.35); }
+
+/* Small yellow badge for links that still need to be added */
+.badge-todo {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--warn);
+  border: 1px dashed var(--warn);
+  border-radius: 6px;
+  padding: 0.1rem 0.5rem;
+  margin-top: 0.7rem;
+}

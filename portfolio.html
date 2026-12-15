@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- portfolio.html : Portfolio / Activities page
+     Each project is an <article class="card project"> block.
+     data-category is what the filter buttons look at.
+     TO ADD A PROJECT: copy one whole <article> block, then change the
+     text, the data-category and the link. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Christian Jude I. Toribio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">CJ<span>.</span>Toribio</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Welcome</a></li>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">My work</span>
+        <h1>Portfolio &amp; <span>Projects</span></h1>
+        <p class="lead">Projects and activities from my Event Driven class and other school work. Filter by category, search by keyword, or click a card to highlight it.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+
+      <!-- ===== CONTROLS: filter buttons + search box ===== -->
+      <div class="toolbar">
+        <!-- data-filter must match a data-category value on the cards -->
+        <button class="filter-btn active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="event-driven">Event Driven</button>
+        <button class="filter-btn" type="button" data-filter="personal">School Projects</button>
+        <input type="search" id="search" class="search-input" placeholder="Search projects..." aria-label="Search projects">
+      </div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+
+      <!-- ===== PROJECT CARDS =====
+           Every link uses target="_blank" (opens a NEW TAB) and
+           rel="noopener noreferrer" (a security best practice).
+           Links that are still "#" are placeholders: replace them with
+           your real Vercel or GitHub URL and delete the yellow
+           "Add link" badge line of that card. -->
+      <div class="grid">
+
+        <article class="card project" data-category="event-driven">
+          <div><span class="tag">Event Driven</span><span class="tag">HTML / CSS / JS</span></div>
+          <h3>Weather Forecast</h3>
+          <p>Weather forecast web app built for my Event Driven class.</p>
+          <a class="project-link" href="https://christianjudetoribio.github.io/24a-IT/" target="_blank" rel="noopener noreferrer">Open live demo &#8599;</a>
+          <a class="project-link" href="https://github.com/christianjudetoribio/24a-IT" target="_blank" rel="noopener noreferrer">View code &#8599;</a>
+        </article>
+
+        <article class="card project" data-category="personal">
+          <div><span class="tag">School Project</span><span class="tag">GitHub</span></div>
+          <h3>Inventory System</h3>
+          <p>School project for managing inventory records. Source code is on GitHub.</p>
+          <a class="project-link" href="https://github.com/clientryantadem/IT21-20A-PROJECT" target="_blank" rel="noopener noreferrer">View code &#8599;</a>
+        </article>
+
+        <article class="card project" data-category="personal">
+          <div><span class="tag">Web</span><span class="tag">Vercel</span></div>
+          <h3>Mcdodong</h3>
+          <p>Web project hosted on Vercel, with a copy on GitHub Pages.</p>
+          <a class="project-link" href="https://mcdodong.vercel.app/about.html" target="_blank" rel="noopener noreferrer">Open live site &#8599;</a>
+          <a class="project-link" href="https://github.com/clientryantadem/mcdodong" target="_blank" rel="noopener noreferrer">View code &#8599;</a>
+        </article>
+
+        <article class="card project" data-category="personal">
+          <div><span class="tag">Personal</span><span class="tag">Web</span></div>
+          <h3>This Portfolio Website</h3>
+          <p>The Final Exam Portfolio you are looking at: multi-page, with a Leaflet map, filters and form validation.</p>
+          <a class="project-link" href="https://github.com/christianjudetoribio" target="_blank" rel="noopener noreferrer">View my GitHub &#8599;</a>
+        </article>
+
+      </div>
+
+      <!-- Shown by portfolio.js when the filters match nothing -->
+      <p id="no-results" class="no-results" hidden>No projects match your search. Try another keyword or category.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; <span id="year">2026</span> Christian Jude I. Toribio &bull; Event Driven Final Project</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Welcome</a></li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="icon-btn back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>&#8593;</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/portfolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- index.html : landing page / entry hub.
+     Introduces the site, links to the other pages and lists the
+     event-driven features so they are easy to find when presenting. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport makes the page scale properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christian Jude I. Toribio | Portfolio</title>
+  <meta name="description" content="Christian Jude I. Toribio, BSIT student at NBSC. Final exam portfolio for Event Driven Programming.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- theme.js runs first (in the head) so the page never flashes the wrong theme -->
+  <script src="js/theme.js"></script>
+  <!-- All paths are relative, so they work locally, on GitHub and on Vercel -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVIGATION (same block on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">CJ<span>.</span>Toribio</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Welcome</a></li>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Final Project &bull; Event Driven Programming</span>
+        <h1>Hi, I'm <span>Christian Jude I. Toribio</span></h1>
+        
+        <p class="lead">2nd Year BSIT Student at Northern Bukidnon State College | Aspiring Software &amp; Network Developer passionate about building clean, interactive, event-driven web applications.</p>
+        <div class="btn-row">
+          <a class="btn" href="portfolio.html">View my portfolio</a>
+          <a class="btn secondary" href="home.html">About me</a>
+          <a class="btn secondary" href="contact.html">Contact &amp; map</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPLORE: links to the other pages ===== -->
+    <section class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Site map</span>
+        <h2>Explore the site</h2>
+        <p class="lead">Three pages, each built with plain HTML, CSS and JavaScript.</p>
+      </div>
+      <div class="grid">
+        <a class="card" href="home.html">
+          <div class="icon">&#128100;</div>
+          <h3>Home / About</h3>
+          <p>Education, skills, hobbies and highlights.</p>
+        </a>
+        <a class="card" href="portfolio.html">
+          <div class="icon">&#128188;</div>
+          <h3>Portfolio</h3>
+          <p>Projects and activities from my classes, with filters and search.</p>
+        </a>
+        <a class="card" href="contact.html">
+          <div class="icon">&#128205;</div>
+          <h3>Contact &amp; Map</h3>
+          <p>A validated contact form and an interactive map of Manolo Fortich.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== EVENT-DRIVEN FEATURES (handy for the presentation) ===== -->
+    <section class="section container">
+      <div class="section-head">
+        <span class="eyebrow">What makes it event-driven</span>
+        <h2>Interactive features</h2>
+        <p class="lead">Each feature waits for a user event and then reacts to it.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Menu &amp; theme</h3>
+          <span class="tag">click</span><span class="tag">scroll</span>
+          <p>Mobile menu, light/dark switch and a back-to-top button that appears as you scroll.</p>
+        </div>
+        <div class="card">
+          <h3>Skills &amp; tabs</h3>
+          <span class="tag">click</span>
+          <p>Click a skill to see details, or switch between Hobbies and Highlights.</p>
+        </div>
+        <div class="card">
+          <h3>Filter &amp; search</h3>
+          <span class="tag">click</span><span class="tag">input</span>
+          <p>Filter projects by category and search them while you type.</p>
+        </div>
+        <div class="card">
+          <h3>Form validation</h3>
+          <span class="tag">blur</span><span class="tag">input</span><span class="tag">submit</span>
+          <p>Fields are checked as you fill them in, with clear feedback when you send.</p>
+        </div>
+        <div class="card">
+          <h3>Interactive map</h3>
+          <span class="tag">click</span>
+          <p>Pick a place from the list and the Leaflet map flies to its marker.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; <span id="year">2026</span> Christian Jude I. Toribio &bull; Event Driven Final Project</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Welcome</a></li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="icon-btn back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>&#8593;</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
